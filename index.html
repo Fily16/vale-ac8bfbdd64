@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f6cdd6">
+<title>Hola, tú</title>
+<meta property="og:title" content="Hola, tú">
+<meta property="og:description" content="Ábrelo despacio.">
+<link rel="icon" href="img/icono.png">
+<link rel="preload" href="letras/Shrikhand-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/beso/00.webp" as="image">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<main>
+  <section class="portada" id="portada">
+    <div class="portada-texto">
+      <p class="mano" data-t="portada.saludo"></p>
+      <h1 data-t="portada.titulo"></h1>
+      <p class="detalle" data-t="portada.detalle"></p>
+    </div>
+    <div class="portada-makis">
+      <canvas id="makis" width="960" height="600" role="img" aria-label="Dos makis con carita, uno al lado del otro"></canvas>
+      <p class="sello" id="sello" data-t="portada.aceptado" hidden></p>
+    </div>
+    <div class="portada-pregunta">
+      <div id="preguntar">
+        <h2 data-t="portada.pregunta"></h2>
+        <div class="botones">
+          <button class="boton si" id="si" data-t="portada.si"></button>
+          <span class="hueco"><button class="boton no" id="no" data-t="portada.no"></button></span>
+        </div>
+      </div>
+      <p class="mano aviso" id="aviso" role="status"></p>
+      <a class="boton si seguir" id="seguir" href="#primera" data-t="portada.seguir" hidden></a>
+    </div>
+  </section>
+
+  <div id="resto" hidden>
+    <section class="primera" id="primera">
+      <img id="foto-makis" width="1600" height="1200" alt="">
+      <div class="primera-texto">
+        <h2 data-t="makis.titulo"></h2>
+        <p data-t="makis.texto"></p>
+      </div>
+    </section>
+
+    <section class="segunda">
+      <div class="segunda-texto">
+        <h2 data-t="cola.titulo"></h2>
+        <p data-t="cola.texto"></p>
+      </div>
+      <div class="fotos" id="fotos"></div>
+      <img class="cola-asoma" src="img/cola.webp" alt="" width="700" height="700" loading="lazy">
+    </section>
+
+    <section class="beso" id="beso" aria-label="El beso robado">
+      <div class="beso-fijo">
+        <div class="beso-textos" id="beso-textos"></div>
+        <canvas id="beso-lienzo" width="960" height="600" role="img" aria-label="Un maki se acerca al otro, le roba un beso y terminan abrazados"></canvas>
+      </div>
+    </section>
+
+    <section class="terminos">
+      <form class="papel" id="formulario" novalidate>
+        <h2 data-t="terminos.titulo"></h2>
+        <p class="mano" data-t="terminos.intro"></p>
+        <ol id="lista"></ol>
+        <label class="acepto"><input type="checkbox" id="acepto"><span data-t="terminos.acepto"></span></label>
+        <div class="corte" aria-hidden="true"></div>
+        <fieldset>
+          <legend data-t="terminos.pregunta"></legend>
+          <div class="opciones" id="opciones"></div>
+        </fieldset>
+        <p class="lugar" data-t="terminos.lugar"></p>
+        <button class="boton si enviar" type="submit" data-t="terminos.enviar"></button>
+        <p class="mano falta" id="falta" role="status"></p>
+      </form>
+    </section>
+
+    <section class="final">
+      <h2 data-t="final.titulo"></h2>
+      <p class="mano" data-t="final.texto"></p>
+      <img src="img/beso/59.webp" width="960" height="600" alt="Los dos makis abrazados, con los ojos cerrados" loading="lazy">
+      <p class="credito" data-t="final.credito"></p>
+    </section>
+  </div>
+</main>
+
+<div class="palitos" id="palitos" aria-hidden="true"><img src="img/palito.webp" alt=""><img src="img/palito.webp" alt=""></div>
+<img class="coletazo" id="coletazo" src="img/cola.webp" alt="" aria-hidden="true">
+<canvas class="arroz" id="arroz" aria-hidden="true"></canvas>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
