@@ -78,7 +78,7 @@
   function sitioLibre(s) {
     const base = no.parentElement.getBoundingClientRect();
     const w = no.offsetWidth, h = no.offsetHeight;
-    const evita = [si, aviso, ...document.querySelectorAll('#preguntar h2, .portada-texto > *')].map((e) => e.getBoundingClientRect());
+    const evita = [si, aviso, $('pensar'), ...document.querySelectorAll('#preguntar h2, .portada-texto > *')].map((e) => e.getBoundingClientRect());
     const zona = $('portada').getBoundingClientRect();
     const abajo = Math.min(innerHeight, zona.bottom) - 14 - h;
     const arriba = Math.max(14, zona.top + 14);
@@ -157,10 +157,34 @@
       no.classList.remove('maki');
       no.classList.add('convertido');
       no.textContent = C.portada.siTambien;
+      $('pensar').style.visibility = 'hidden';
       fija({ x: 0, y: 0, s: 1 });
       await aparece();
     },
   ];
+
+  // ---------- Déjame pensarlo ----------
+  let pensadas = 0, pensando = false;
+  $('pensar').addEventListener('click', async () => {
+    if (ocupado || aceptada) return;
+    const p = C.portada.pensadas[pensadas++], cuenta = $('cuenta');
+    ocupado = pensando = $('pensar').disabled = true;
+    aviso.textContent = p.dice;
+    await espera(700);
+    for (let s = p.segundos; s > 0 && !aceptada; s--) {
+      cuenta.textContent = s;
+      cuenta.classList.remove('late');
+      void cuenta.offsetWidth; // reinicia la animación del número
+      cuenta.classList.add('late');
+      await espera(1000);
+    }
+    cuenta.textContent = '';
+    ocupado = pensando = false;
+    if (aceptada) return;
+    aviso.textContent = p.fin;
+    if (pensadas < C.portada.pensadas.length) $('pensar').disabled = false;
+    else $('pensar').style.visibility = 'hidden';
+  });
 
   async function intenta() {
     if (ocupado || aceptada) return;
@@ -177,8 +201,9 @@
 
   // ---------- Sí ----------
   function acepta() {
-    if (aceptada || ocupado) return;
+    if (aceptada || (ocupado && !pensando)) return; // el Sí sí vale mientras lo piensa
     aceptada = true;
+    $('cuenta').textContent = '';
     $('preguntar').hidden = true;
     aviso.textContent = intentos ? C.portada.trasInsistir : C.portada.trasAceptar;
     $('sello').hidden = $('seguir').hidden = $('resto').hidden = false;
@@ -249,15 +274,40 @@
     });
   });
 
-  // ---------- Respuesta por WhatsApp ----------
-  $('formulario').addEventListener('change', () => { $('falta').textContent = ''; });
-  $('formulario').addEventListener('submit', (e) => {
+  // ---------- Respuesta por Instagram ----------
+  $('formulario').addEventListener('change', () => {
+    $('falta').textContent = '';
+    $('entrega').hidden = true;
+    $('enviar').hidden = false;
+  });
+  $('formulario').addEventListener('submit', async (e) => {
     e.preventDefault();
     const comida = document.querySelector('[name=comida]:checked');
     if (!$('acepto').checked) { $('falta').textContent = C.terminos.faltaAcepto; $('acepto').focus(); return; }
     if (!comida) { $('falta').textContent = C.terminos.faltaOpcion; document.querySelector('[name=comida]').focus(); return; }
     $('falta').textContent = '';
-    $('final').scrollIntoView(); // al volver de WhatsApp verá el cierre
-    location.href = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(C.mensaje(comida.value, intentos))}`;
+    // Instagram no deja mandar el texto ya escrito: se copia y ella solo lo pega
+    const texto = C.mensaje(comida.value, intentos, pensadas);
+    $('respuesta').textContent = texto;
+    $('enviar').hidden = true;
+    $('entrega').hidden = false;
+    $('entrega-aviso').textContent = (await copia(texto)) ? C.terminos.copiada : C.terminos.noCopiada;
+    $('entrega').scrollIntoView({ block: 'center' });
   });
+  $('abrir').href = C.instagram ? `https://ig.me/m/${C.instagram}` : 'https://www.instagram.com/direct/inbox/';
+  // al volver de Instagram verá el cierre
+  $('abrir').addEventListener('click', () => { copia($('respuesta').textContent); setTimeout(() => $('final').scrollIntoView(), 600); });
+
+  async function copia(texto) {
+    try { await navigator.clipboard.writeText(texto); return true; } catch { /* navegador sin permiso: se intenta a la antigua */ }
+    const t = crea('textarea', { value: texto, readOnly: true });
+    t.style.cssText = 'position:fixed;top:0;opacity:0';
+    document.body.append(t);
+    t.select();
+    t.setSelectionRange(0, texto.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    t.remove();
+    return ok;
+  }
 })();

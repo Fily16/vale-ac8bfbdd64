@@ -12,7 +12,7 @@
 <link rel="icon" href="img/icono.png">
 <link rel="preload" href="letras/Shrikhand-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/beso/000.webp" as="image">
-<link rel="stylesheet" href="estilos.css?v=4">
+<link rel="stylesheet" href="estilos.css?v=5">
 </head>
 <body>
 <main>
@@ -26,6 +26,7 @@
     <div class="portada-makis">
       <img src="img/cola-godzilla.webp" width="960" height="860" alt="Una cola de Godzilla: nori en tempura con su relleno" fetchpriority="high">
       <canvas id="makis" width="960" height="600" role="img" aria-label="Dos makis con carita, uno al lado del otro"></canvas>
+      <p class="cuenta" id="cuenta" aria-hidden="true"></p>
       <p class="sello" id="sello" data-t="portada.aceptado" hidden></p>
     </div>
     <div class="portada-pregunta">
@@ -35,6 +36,7 @@
           <button class="boton si" id="si" data-t="portada.si"></button>
           <span class="hueco"><button class="boton no" id="no" data-t="portada.no"></button></span>
         </div>
+        <button class="pensar" id="pensar" data-t="portada.pensar"></button>
       </div>
       <p class="mano aviso" id="aviso" role="status"></p>
       <a class="boton si siguiente seguir" id="seguir" href="#primera" data-t="portada.seguir" hidden></a>
@@ -85,7 +87,12 @@
           <div class="opciones" id="opciones"></div>
         </fieldset>
         <p class="lugar" data-t="terminos.lugar"></p>
-        <button class="boton si enviar" type="submit" data-t="terminos.enviar"></button>
+        <button class="boton si enviar" id="enviar" type="submit" data-t="terminos.enviar"></button>
+        <div class="entrega" id="entrega" hidden>
+          <p class="mano" id="entrega-aviso" role="status"></p>
+          <p class="respuesta" id="respuesta"></p>
+          <a class="boton si enviar" id="abrir" target="_blank" rel="noopener" data-t="terminos.abrir"></a>
+        </div>
         <p class="mano falta" id="falta" role="status"></p>
       </form>
     </section>
@@ -103,7 +110,7 @@
 <img class="coletazo" id="coletazo" src="img/cola.webp" alt="" aria-hidden="true">
 <canvas class="arroz" id="arroz" aria-hidden="true"></canvas>
 
-<script src="config.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="config.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

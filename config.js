@@ -1,8 +1,8 @@
-// TODO lo que quieras cambiar está aquí: textos, fotos y WhatsApp.
+// TODO lo que quieras cambiar está aquí: textos, fotos e Instagram.
 window.CONFIG = {
-  // Déjalo vacío para que WhatsApp pregunte a quién enviar. Si pones tu número
-  // (51 + número, sin espacios) se abre directo tu chat, pero quedará público en GitHub.
-  whatsapp: '',
+  // Tu usuario de Instagram, sin la @. Con él se abre directo tu chat;
+  // vacío, se abre su bandeja de mensajes y ella busca tu chat.
+  instagram: '',
 
   portada: {
     saludo: 'Hola, tú:',
@@ -11,6 +11,12 @@ window.CONFIG = {
     pregunta: '¿Aceptas la cita?',
     si: 'Sí',
     no: 'No',
+    pensar: 'Déjame pensarlo',
+    // Cada vez que pide pensarlo: cuántos segundos le das, qué dice y cómo termina
+    pensadas: [
+      { segundos: 3, dice: 'Claro, piénsalo con calma. Tienes 3 segundos.', fin: 'Ya, es mucho tiempo. Ahora elige.' },
+      { segundos: 1, dice: '¿Más? Bueno, te doy uno.', fin: 'Listo, ya pensaste demasiado. Elige.' },
+    ],
     // Lo que pasa cada vez que intenta tocar el No
     intentos: [
       'Uy, el No se resbaló. Mucha salsa de soya.',
@@ -69,6 +75,9 @@ window.CONFIG = {
     opciones: ['Makis', 'Cola de Godzilla', 'Cola de dragón', 'Todo, tengo hambre'],
     lugar: 'Las colas nos esperan en Wakamono, Av. Dos de Mayo 1340, San Isidro.',
     enviar: 'Enviarle mi respuesta a Fily',
+    copiada: 'Ya copié tu respuesta. Solo pégala en nuestro chat y envíala.',
+    noCopiada: 'Mantén presionado el texto, cópialo y pégalo en nuestro chat.',
+    abrir: 'Abrir Instagram',
     faltaAcepto: 'Falta aceptar los besitos.',
     faltaOpcion: 'Falta elegir qué comemos.',
   },
@@ -79,9 +88,10 @@ window.CONFIG = {
     credito: 'Foto de makis: Tim Reckmann, CC BY 2.0',
   },
 
-  // Mensaje que ella te manda por WhatsApp
-  mensaje: (comida, intentos) =>
+  // Mensaje que ella te manda por Instagram
+  mensaje: (comida, intentos, pensadas) =>
     `Acepto la cita. Se me antoja: ${comida}.\n` +
     'Leí los términos y condiciones: acepto los besitos, los abracitos y más.' +
+    (pensadas ? '\n(Pedí pensarlo y me dieron 3 segundos.)' : '') +
     (intentos ? `\n(Toqué el No ${intentos} ${intentos === 1 ? 'vez' : 'veces'} y no me dejó.)` : ''),
 };
