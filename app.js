@@ -220,18 +220,18 @@
   // ---------- El beso se anima solo cuando ella llega ----------
   const lienzo = $('beso-lienzo'), frases = [...$('beso-textos').children];
   // [hasta qué cuadro avanza con esa frase, cuánto espera después]
-  const tramos = [[28, 700], [44, 1200], [72, 500], [90, 1600], [TOTAL - 1, 700]];
+  const tramos = [[28, 300], [44, 550], [72, 250], [90, 850], [TOTAL - 1, 250]];
   pinta(lienzo, 0);
   frases[0].classList.add('ve');
   async function besa() {
     await Promise.race([todoCargado, espera(6000)]);
-    await espera(1300);
+    await espera(650);
     let i = 0;
     for (const [k, [hasta, pausa]] of tramos.entries()) {
       frases.forEach((f, n) => f.classList.toggle('ve', n === k));
       if (quieto) i = hasta - 1;
-      else if (k) await espera(500); // que alcance a leer antes de que se mueva
-      while (i < hasta) { pinta(lienzo, ++i); await espera(45); }
+      else if (k) await espera(220); // que alcance a leer antes de que se mueva
+      while (i < hasta) { pinta(lienzo, ++i); await espera(22); }
       await espera(pausa);
     }
     $('continuar').classList.add('ve');
