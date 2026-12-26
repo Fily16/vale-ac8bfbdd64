@@ -6,8 +6,8 @@ window.CONFIG = {
 
   portada: {
     saludo: 'Hola, tú:',
-    titulo: 'Vale por una cita',
-    detalle: 'Canjeable por makis o por una cola de Godzilla. Conmigo incluido.',
+    titulo: 'Vale por una\ncola de Godzilla\no unos makis',
+    detalle: 'Incluye una cita conmigo.',
     pregunta: '¿Aceptas la cita?',
     si: 'Sí',
     no: 'No',
