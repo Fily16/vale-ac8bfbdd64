@@ -27,7 +27,7 @@
   });
 
   // ---------- Cuadros del render ----------
-  const TOTAL = 60;
+  const TOTAL = 119;
   const cuadros = [];
   const pendientes = new Map(); // lienzo -> cuadro que quiere mostrar
   const listo = (i) => cuadros[i] && cuadros[i].complete && cuadros[i].naturalWidth;
@@ -47,11 +47,11 @@
         pendientes.forEach((q, l) => q >= i && pinta(l, q));
         r();
       };
-      im.src = `img/beso/${String(i).padStart(2, '0')}.webp`;
+      im.src = `img/beso/${String(i).padStart(3, '0')}.webp`;
     });
   }
   pinta($('makis'), 0);
-  carga(0).then(async () => {
+  const todoCargado = carga(0).then(async () => {
     let n = 1;
     await Promise.all(Array.from({ length: 5 }, async () => { while (n < TOTAL) await carga(n++); }));
   });
@@ -59,7 +59,7 @@
   let cuadroPortada = 0;
   async function avanzaPortada(hasta) {
     if (quieto) cuadroPortada = hasta;
-    while (cuadroPortada < hasta) { pinta($('makis'), ++cuadroPortada); await espera(55); }
+    while (cuadroPortada < hasta) { pinta($('makis'), ++cuadroPortada); await espera(42); }
     pinta($('makis'), cuadroPortada);
   }
 
@@ -141,10 +141,10 @@
   }
 
   const trucos = [
-    async () => { avanzaPortada(15); await salta(sitioLibre(1), -8); },
-    async () => { avanzaPortada(21); si.style.transform = 'scale(1.22)'; await salta({ x: 18, y: 0, s: 0.55 }); },
+    async () => { avanzaPortada(30); await salta(sitioLibre(1), -8); },
+    async () => { avanzaPortada(42); si.style.transform = 'scale(1.22)'; await salta({ x: 18, y: 0, s: 0.55 }); },
     async () => {
-      avanzaPortada(30);
+      avanzaPortada(60);
       await palitos();
       si.style.transform = '';
       no.classList.add('maki');
@@ -152,7 +152,7 @@
       await aparece();
     },
     async () => {
-      avanzaPortada(34);
+      avanzaPortada(68);
       await coletazo();
       no.classList.remove('maki');
       no.classList.add('convertido');
@@ -184,7 +184,7 @@
     $('sello').hidden = $('seguir').hidden = $('resto').hidden = false;
     $('seguir').focus({ preventScroll: true });
     lanzaArroz();
-    alMover();
+    vigila.observe($('beso'));
   }
   si.addEventListener('click', acepta);
 
@@ -217,23 +217,37 @@
     })(antes);
   }
 
-  // ---------- El beso con el scroll ----------
-  const beso = $('beso'), lienzo = $('beso-lienzo'), frases = [...$('beso-textos').children];
-  const cortes = [0, 0.24, 0.42, 0.62, 0.82]; // en qué momento entra cada frase
-  let pedido = false;
-  function alMover() {
-    pedido = false;
-    if ($('resto').hidden) return;
-    const r = beso.getBoundingClientRect(), alto = r.height - innerHeight;
-    if (r.top > innerHeight || r.bottom < 0) return;
-    const t = Math.min(1, Math.max(0, -r.top / alto / 0.92));
-    pinta(lienzo, Math.round(t * (TOTAL - 1)));
-    const cual = cortes.filter((c) => t >= c).length - 1;
-    frases.forEach((f, i) => f.classList.toggle('ve', i === cual));
+  // ---------- El beso se anima solo cuando ella llega ----------
+  const lienzo = $('beso-lienzo'), frases = [...$('beso-textos').children];
+  // [hasta qué cuadro avanza con esa frase, cuánto espera después]
+  const tramos = [[28, 700], [44, 1200], [72, 500], [90, 1600], [TOTAL - 1, 700]];
+  pinta(lienzo, 0);
+  frases[0].classList.add('ve');
+  async function besa() {
+    await Promise.race([todoCargado, espera(6000)]);
+    await espera(1300);
+    let i = 0;
+    for (const [k, [hasta, pausa]] of tramos.entries()) {
+      frases.forEach((f, n) => f.classList.toggle('ve', n === k));
+      if (quieto) i = hasta - 1;
+      else if (k) await espera(500); // que alcance a leer antes de que se mueva
+      while (i < hasta) { pinta(lienzo, ++i); await espera(45); }
+      await espera(pausa);
+    }
+    $('continuar').classList.add('ve');
   }
-  const pide = () => { if (!pedido) { pedido = true; requestAnimationFrame(alMover); } };
-  addEventListener('scroll', pide, { passive: true });
-  addEventListener('resize', pide);
+  const vigila = new IntersectionObserver((e) => {
+    if (e.some((x) => x.isIntersecting)) { vigila.disconnect(); besa(); }
+  }, { threshold: 0.6 });
+
+  // "Siguiente" no se salta nada: si aún queda parte por ver, baja un poco; si no, pasa a lo que sigue
+  document.querySelectorAll('.segunda .siguiente, .clausulas .siguiente').forEach((b) => {
+    b.addEventListener('click', (e) => {
+      if (b.closest('.segunda, .clausulas').getBoundingClientRect().bottom < innerHeight + 110) return;
+      e.preventDefault();
+      scrollBy({ top: innerHeight * 0.68, behavior: quieto ? 'auto' : 'smooth' });
+    });
+  });
 
   // ---------- Respuesta por WhatsApp ----------
   $('formulario').addEventListener('change', () => { $('falta').textContent = ''; });
@@ -243,6 +257,7 @@
     if (!$('acepto').checked) { $('falta').textContent = C.terminos.faltaAcepto; $('acepto').focus(); return; }
     if (!comida) { $('falta').textContent = C.terminos.faltaOpcion; document.querySelector('[name=comida]').focus(); return; }
     $('falta').textContent = '';
+    $('final').scrollIntoView(); // al volver de WhatsApp verá el cierre
     location.href = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(C.mensaje(comida.value, intentos))}`;
   });
 })();

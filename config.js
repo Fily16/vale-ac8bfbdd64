@@ -16,14 +16,18 @@ window.CONFIG = {
       'Uy, el No se resbaló. Mucha salsa de soya.',
       'El No se encogió. El Sí, en cambio, está guapísimo.',
       'Se lo llevaron los palitos. Ahora es un maki.',
-      'Pasó Godzilla y lo barrió con la cola.',
+      'Pasó Godzilla y barrió el No con la cola. Ya solo queda el Sí.',
     ],
-    siTambien: 'Sí, también',
+    siTambien: 'Sí, haz clic aquí',
     aceptado: 'Aceptada',
     trasAceptar: 'Sabía que dirías que sí.',
     trasInsistir: 'Dijiste que sí. Los palitos y Godzilla son testigos.',
-    seguir: 'Ver qué acabas de aceptar',
+    seguir: 'Haz clic aquí, hay más cosas',
   },
+
+  // Botones para pasar a la siguiente parte
+  siguiente: 'Siguiente',
+  continuar: 'Continuar',
 
   makis: {
     titulo: 'Primero fueron los makis',

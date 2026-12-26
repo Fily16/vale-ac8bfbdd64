@@ -11,8 +11,8 @@
 <meta property="og:description" content="Ábrelo despacio.">
 <link rel="icon" href="img/icono.png">
 <link rel="preload" href="letras/Shrikhand-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/beso/00.webp" as="image">
-<link rel="stylesheet" href="estilos.css">
+<link rel="preload" href="img/beso/000.webp" as="image">
+<link rel="stylesheet" href="estilos.css?v=2">
 </head>
 <body>
 <main>
@@ -35,7 +35,7 @@
         </div>
       </div>
       <p class="mano aviso" id="aviso" role="status"></p>
-      <a class="boton si seguir" id="seguir" href="#primera" data-t="portada.seguir" hidden></a>
+      <a class="boton si siguiente seguir" id="seguir" href="#primera" data-t="portada.seguir" hidden></a>
     </div>
   </section>
 
@@ -45,31 +45,37 @@
       <div class="primera-texto">
         <h2 data-t="makis.titulo"></h2>
         <p data-t="makis.texto"></p>
+        <a class="boton siguiente si" href="#segunda" data-t="siguiente"></a>
       </div>
     </section>
 
-    <section class="segunda">
+    <section class="segunda" id="segunda">
       <div class="segunda-texto">
         <h2 data-t="cola.titulo"></h2>
         <p data-t="cola.texto"></p>
       </div>
       <div class="fotos" id="fotos"></div>
       <img class="cola-asoma" src="img/cola.webp" alt="" width="700" height="700" loading="lazy">
+      <a class="boton siguiente oscuro" href="#beso" data-t="siguiente"></a>
     </section>
 
     <section class="beso" id="beso" aria-label="El beso robado">
       <div class="beso-fijo">
         <div class="beso-textos" id="beso-textos"></div>
         <canvas id="beso-lienzo" width="960" height="600" role="img" aria-label="Un maki se acerca al otro, le roba un beso y terminan abrazados"></canvas>
+        <a id="continuar" class="boton siguiente si" href="#terminos" data-t="continuar"></a>
       </div>
     </section>
 
-    <section class="terminos">
+    <section class="terminos" id="terminos">
       <form class="papel" id="formulario" novalidate>
+        <div class="clausulas">
         <h2 data-t="terminos.titulo"></h2>
         <p class="mano" data-t="terminos.intro"></p>
         <ol id="lista"></ol>
-        <label class="acepto"><input type="checkbox" id="acepto"><span data-t="terminos.acepto"></span></label>
+        <div class="avance"><a class="boton siguiente oscuro" href="#aceptar" data-t="siguiente"></a></div>
+        </div>
+        <label class="acepto" id="aceptar"><input type="checkbox" id="acepto"><span data-t="terminos.acepto"></span></label>
         <div class="corte" aria-hidden="true"></div>
         <fieldset>
           <legend data-t="terminos.pregunta"></legend>
@@ -81,10 +87,10 @@
       </form>
     </section>
 
-    <section class="final">
+    <section class="final" id="final">
       <h2 data-t="final.titulo"></h2>
       <p class="mano" data-t="final.texto"></p>
-      <img src="img/beso/59.webp" width="960" height="600" alt="Los dos makis abrazados, con los ojos cerrados" loading="lazy">
+      <img src="img/beso/118.webp" width="960" height="600" alt="Los dos makis abrazados, con los ojos cerrados" loading="lazy">
       <p class="credito" data-t="final.credito"></p>
     </section>
   </div>
@@ -94,7 +100,7 @@
 <img class="coletazo" id="coletazo" src="img/cola.webp" alt="" aria-hidden="true">
 <canvas class="arroz" id="arroz" aria-hidden="true"></canvas>
 
-<script src="config.js"></script>
-<script src="app.js"></script>
+<script src="config.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
